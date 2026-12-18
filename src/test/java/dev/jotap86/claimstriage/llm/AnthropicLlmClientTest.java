@@ -11,6 +11,10 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 
+import java.util.List;
+import java.util.Map;
+
+import static org.hamcrest.Matchers.containsString;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.content;
@@ -36,7 +40,7 @@ class AnthropicLlmClientTest {
 
     private String respuestaConTexto(String textoDelModelo) throws Exception {
         return new ObjectMapper().writeValueAsString(
-                java.util.Map.of("content", java.util.List.of(java.util.Map.of("type", "text", "text", textoDelModelo))));
+                Map.of("content", List.of(Map.of("type", "text", "text", textoDelModelo))));
     }
 
     @Test
@@ -48,7 +52,7 @@ class AnthropicLlmClientTest {
                 .andExpect(method(HttpMethod.POST))
                 .andExpect(header("Authorization", "Bearer clave-de-prueba"))
                 .andExpect(header("anthropic-version", "2026-10-21"))
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("modelo-de-prueba")))
+                .andExpect(content().string(containsString("modelo-de-prueba")))
                 .andRespond(withSuccess(respuestaConTexto(json), MediaType.APPLICATION_JSON));
 
         LlmResult r = client.analyze("Me han robado el coche");
