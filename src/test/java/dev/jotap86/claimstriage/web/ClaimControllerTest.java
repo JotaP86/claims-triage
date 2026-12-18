@@ -56,6 +56,14 @@ class ClaimControllerTest {
     }
 
     @Test
+    void idNoNumericoDevuelve400ConElFormatoDeError() throws Exception {
+        mockMvc.perform(get("/api/claims/abc"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("El parámetro 'id' no es válido"))
+                .andExpect(jsonPath("$.details").isArray());
+    }
+
+    @Test
     void despuesDeAnalizarApareceEnElListado() throws Exception {
         mockMvc.perform(post("/api/claims/analyze")
                         .contentType(MediaType.APPLICATION_JSON)

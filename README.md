@@ -83,9 +83,12 @@ Respuesta (`201 Created`, formateada para leerla mejor):
 
 Errores:
 
-- `400` si el texto está vacío, es demasiado largo o el JSON no es válido.
+- `400` si el texto está vacío, es demasiado largo, el JSON no es válido o el id no es un número.
 - `404` si el id no existe.
+- `500` si ocurre un error inesperado.
 - `502` si el modelo falla o devuelve algo que no se puede usar.
+
+Todos los errores tienen el mismo formato: `{"error": "...", "details": [...]}`.
 
 ## Estructura
 
@@ -109,7 +112,7 @@ Con Maven instalado: `mvn verify`.
 - Clasificador por palabras clave (`RuleBasedLlmClientTest`).
 - Cliente de Anthropic con respuestas simuladas con `MockRestServiceServer`: respuesta correcta, JSON dentro de un bloque de código, categoría inventada, respuesta sin JSON, error del servidor y arranque sin clave (`AnthropicLlmClientTest`).
 - Servicio con Mockito (`ClaimServiceTest`).
-- Controlador con MockMvc: 201, 400, 404, 502 y listado.
+- Controlador con MockMvc: 201, 400, 404, 500, 502 y listado.
 
 Los tests no llaman a la API real de Anthropic, así que no necesitan clave ni cuestan dinero. GitHub Actions los ejecuta en cada push y en cada pull request.
 

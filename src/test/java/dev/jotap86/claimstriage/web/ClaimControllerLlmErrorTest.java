@@ -36,4 +36,16 @@ class ClaimControllerLlmErrorTest {
                 .andExpect(status().isBadGateway())
                 .andExpect(jsonPath("$.error").value("No se ha podido analizar la reclamación. Inténtelo más tarde."));
     }
+
+    @Test
+    void siHayUnErrorInesperadoDevuelve500ConElFormatoDeError() throws Exception {
+        when(llmClient.analyze(anyString())).thenThrow(new IllegalStateException("fallo interno: detalle privado"));
+
+        mockMvc.perform(post("/api/claims/analyze")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"text\":\"Hola\"}"))
+                .andExpect(status().isInternalServerError())
+                .andExpect(jsonPath("$.error").value("Error interno. Inténtelo más tarde."))
+                .andExpect(jsonPath("$.details").isArray());
+    }
 }
