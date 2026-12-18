@@ -67,7 +67,7 @@ curl -X POST http://localhost:8080/api/claims/analyze \
   -d '{"text": "Ayer me robaron el coche de la puerta de casa"}'
 ```
 
-Respuesta:
+Respuesta (`201 Created`, formateada para leerla mejor):
 
 ```json
 {
@@ -77,7 +77,7 @@ Respuesta:
   "summary": "Ayer me robaron el coche de la puerta de casa",
   "suggestedReply": "Lamentamos lo ocurrido. Para tramitar el robo necesitaremos la copia de la denuncia. Un gestor se pondrá en contacto con usted.",
   "provider": "local",
-  "createdAt": "2026-12-18T10:15:30.123Z"
+  "createdAt": "2026-12-18T20:02:04.358851233Z"
 }
 ```
 
@@ -107,7 +107,7 @@ src/main/java/dev/jotap86/claimstriage
 Con Maven instalado: `mvn verify`.
 
 - Clasificador por palabras clave (`RuleBasedLlmClientTest`).
-- Cliente de Anthropic con respuestas simuladas con `MockRestServiceServer`: respuesta correcta, JSON dentro de un bloque de código, categoría inventada, respuesta sin JSON y error del servidor (`AnthropicLlmClientTest`).
+- Cliente de Anthropic con respuestas simuladas con `MockRestServiceServer`: respuesta correcta, JSON dentro de un bloque de código, categoría inventada, respuesta sin JSON, error del servidor y arranque sin clave (`AnthropicLlmClientTest`).
 - Servicio con Mockito (`ClaimServiceTest`).
 - Controlador con MockMvc: 201, 400, 404, 502 y listado.
 
