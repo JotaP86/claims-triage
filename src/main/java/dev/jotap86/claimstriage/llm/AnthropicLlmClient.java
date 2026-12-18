@@ -58,9 +58,11 @@ public class AnthropicLlmClient implements LlmClient {
 
     @Override
     public LlmResult analyze(String claimText) {
+        // Haiku 5.5 razona por defecto y ese razonamiento cuenta dentro de max_tokens,
+        // así que dejo margen para que no se corte el JSON de la respuesta
         Map<String, Object> body = Map.of(
                 "model", model,
-                "max_tokens", 500,
+                "max_tokens", 4096,
                 "system", INSTRUCCIONES,
                 "messages", List.of(Map.of("role", "user", "content", claimText)));
 
