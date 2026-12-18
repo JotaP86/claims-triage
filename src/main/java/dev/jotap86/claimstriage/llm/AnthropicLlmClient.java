@@ -51,8 +51,8 @@ public class AnthropicLlmClient implements LlmClient {
         this.model = model;
         this.restClient = builder
                 .baseUrl(baseUrl)
-                .defaultHeader("x-api-key", apiKey)
-                .defaultHeader("anthropic-version", "2023-06-01")
+                .defaultHeader("Authorization", "Bearer " + apiKey)
+                .defaultHeader("anthropic-version", "2026-10-21")
                 .build();
     }
 

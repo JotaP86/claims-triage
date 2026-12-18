@@ -46,8 +46,8 @@ class AnthropicLlmClientTest {
                 """;
         server.expect(requestTo("https://api.anthropic.com/v1/messages"))
                 .andExpect(method(HttpMethod.POST))
-                .andExpect(header("x-api-key", "clave-de-prueba"))
-                .andExpect(header("anthropic-version", "2023-06-01"))
+                .andExpect(header("Authorization", "Bearer clave-de-prueba"))
+                .andExpect(header("anthropic-version", "2026-10-21"))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("modelo-de-prueba")))
                 .andRespond(withSuccess(respuestaConTexto(json), MediaType.APPLICATION_JSON));
 
