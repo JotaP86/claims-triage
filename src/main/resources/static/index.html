@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claims Triage</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    textarea { width: 100%; height: 120px; box-sizing: border-box; padding: .5rem; }
+    button { margin-top: .5rem; padding: .5rem 1rem; }
+    .resultado, .item { border: 1px solid #ccc; border-radius: 4px; padding: .75rem; margin-top: 1rem; }
+    .error { color: #a00; margin-top: .5rem; }
+    small { color: #666; }
+  </style>
+</head>
+<body>
+  <h1>Claims Triage</h1>
+  <p>Escribe una reclamación y la clasifico por categoría y urgencia.</p>
+
+  <textarea id="texto" placeholder="Ej.: Ayer me robaron el coche de la puerta de casa..."></textarea>
+  <br>
+  <button id="enviar">Analizar</button>
+  <div id="error" class="error"></div>
+  <div id="resultado"></div>
+
+  <h2>Historial</h2>
+  <div id="historial"></div>
+
+  <script>
+    const texto = document.getElementById('texto');
+    const errorDiv = document.getElementById('error');
+    const resultadoDiv = document.getElementById('resultado');
+    const historialDiv = document.getElementById('historial');
+
+    function pintar(contenedor, c, clase) {
+      const caja = document.createElement('div');
+      caja.className = clase;
+      // uso textContent y no innerHTML para que el texto del usuario no se interprete como HTML
+      const titulo = document.createElement('strong');
+      titulo.textContent = c.category + ' · urgencia ' + c.urgency;
+      const resumen = document.createElement('p');
+      resumen.textContent = c.summary;
+      const respuesta = document.createElement('p');
+      respuesta.textContent = 'Respuesta sugerida: ' + c.suggestedReply;
+      const pie = document.createElement('small');
+      pie.textContent = 'Proveedor: ' + c.provider;
+      caja.append(titulo, resumen, respuesta, pie);
+      contenedor.prepend(caja);
+    }
+
+    async function cargarHistorial() {
+      const r = await fetch('/api/claims');
+      const lista = await r.json();
+      historialDiv.replaceChildren();
+      lista.reverse().forEach(c => pintar(historialDiv, c, 'item'));
+    }
+
+    document.getElementById('enviar').addEventListener('click', async () => {
+      errorDiv.textContent = '';
+      resultadoDiv.replaceChildren();
+      const r = await fetch('/api/claims/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: texto.value })
+      });
+      const datos = await r.json();
+      if (!r.ok) {
+        errorDiv.textContent = datos.error + (datos.details.length ? ' (' + datos.details.join(', ') + ')' : '');
+        return;
+      }
+      pintar(resultadoDiv, datos, 'resultado');
+      cargarHistorial();
+    });
+
+    cargarHistorial();
+  </script>
+</body>
+</html>
