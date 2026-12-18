@@ -1,5 +1,7 @@
 # Claims Triage
 
+[![CI](https://github.com/JotaP86/claims-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/JotaP86/claims-triage/actions/workflows/ci.yml)
+
 API REST hecha con Spring Boot que recibe el texto de una reclamación de un cliente de una aseguradora y devuelve su categoría, su urgencia, un resumen corto y una respuesta sugerida para el cliente.
 
 Para clasificar se puede usar un modelo de lenguaje (API de Anthropic) o un clasificador sencillo por palabras clave que funciona sin clave de API. Es un proyecto personal para practicar Spring Boot y la integración con APIs de IA. No está pensado para usarse con reclamaciones reales.
