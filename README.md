@@ -21,17 +21,19 @@ También hay una página sencilla en `http://localhost:8080` para probarlo desde
 - H2 (en memoria)
 - RestClient de Spring para llamar a la API de Anthropic
 - JUnit 5, Mockito y MockMvc para los tests
-- Maven y GitHub Actions
+- Maven (con Maven Wrapper) y GitHub Actions
 
 ## Cómo ejecutarlo
 
-Necesitas Java 21 y Maven.
+Solo necesitas Java 21. El proyecto incluye Maven Wrapper (`mvnw`), que descarga Maven la primera vez que lo usas.
 
 ```bash
 git clone https://github.com/JotaP86/claims-triage.git
 cd claims-triage
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
+
+En Windows, usa `mvnw.cmd` en lugar de `./mvnw`. Si ya tienes Maven instalado, también vale `mvn spring-boot:run`.
 
 Por defecto usa el modo `local` (palabras clave), así que no hace falta ninguna clave. La aplicación arranca en `http://localhost:8080`.
 
@@ -40,7 +42,7 @@ Por defecto usa el modo `local` (palabras clave), así que no hace falta ninguna
 ```bash
 export LLM_PROVIDER=anthropic
 export ANTHROPIC_API_KEY=tu_clave
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 
 El modelo por defecto está en `application.properties` y se puede cambiar con la variable `ANTHROPIC_MODEL`. Si falta la clave, la aplicación no arranca y lo dice en el error. La clave no se guarda en ningún fichero del proyecto.
@@ -97,8 +99,10 @@ src/main/java/dev/jotap86/claimstriage
 ## Tests
 
 ```bash
-mvn verify
+./mvnw verify
 ```
+
+Con Maven instalado: `mvn verify`.
 
 - Clasificador por palabras clave (`RuleBasedLlmClientTest`).
 - Cliente de Anthropic con respuestas simuladas con `MockRestServiceServer`: respuesta correcta, JSON dentro de un bloque de código, categoría inventada, respuesta sin JSON y error del servidor (`AnthropicLlmClientTest`).
